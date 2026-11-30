@@ -734,13 +734,8 @@ const questItems = [
 ];
 
 
-const completed = new Set(
-  JSON.parse(
-    localStorage.getItem(
-      "herWorldCompleted"
-    ) || "[]"
-  )
-);
+// Discoveries reset whenever the website is refreshed.
+const completed = new Set();
 
 
 let chaosGenerated = 0;
@@ -836,17 +831,10 @@ function markComplete(id) {
 
   completed.add(id);
 
-  localStorage.setItem(
-    "herWorldCompleted",
-    JSON.stringify([
-      ...completed
-    ])
-  );
-
   renderProgress();
 
   showToast(
-    "Discovery saved ✨"
+    "Discovery unlocked ✨"
   );
 
 }

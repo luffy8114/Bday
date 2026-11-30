@@ -1,0 +1,983 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#090817"
+  >
+
+  <title>Her World | A Birthday Quest</title>
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+</head>
+
+
+<body>
+
+  <!-- =====================================================
+       AMBIENT BACKGROUND
+  ====================================================== -->
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div
+    id="particles"
+    aria-hidden="true"
+  ></div>
+
+
+  <!-- =====================================================
+       TOP BAR
+  ====================================================== -->
+
+  <header class="topbar">
+
+    <a
+      class="brand"
+      href="#top"
+      aria-label="Her World home"
+    >
+
+      <span class="brand-mark">
+        ✦
+      </span>
+
+      HER WORLD
+
+      <span class="brand-heart">
+        💗
+      </span>
+
+    </a>
+
+
+    <div class="top-actions">
+
+      <span
+        id="progressLabel"
+        class="progress-label"
+      >
+        0 / 6 discoveries
+      </span>
+
+
+      <button
+        id="musicToggle"
+        class="icon-button"
+        aria-label="Play or pause music"
+        title="Music"
+      >
+        ♫
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <main id="top">
+
+
+    <!-- =====================================================
+         01. CINEMATIC OPENING
+    ====================================================== -->
+
+    <section
+      id="intro"
+      class="screen intro-screen active"
+    >
+
+      <div class="intro-stars">
+        ✦　·　✧　　　✦　　·　✦
+      </div>
+
+
+      <p class="eyebrow reveal">
+        A LITTLE SOMETHING MADE JUST FOR YOU
+      </p>
+
+
+      <h1 class="intro-title reveal delay-1">
+
+        Welcome to
+        <br>
+
+        <em>
+          your world.
+        </em>
+
+      </h1>
+
+
+      <p class="intro-copy reveal delay-2">
+
+        A tiny universe of memories, laughter, secrets
+        <br class="desktop-only">
+
+        and all the lovely things still waiting to happen.
+
+      </p>
+
+
+      <button
+        id="beginBtn"
+        class="primary-button reveal delay-3"
+      >
+
+        Open your surprise
+
+        <span>
+          ↗
+        </span>
+
+      </button>
+
+
+      <p class="micro-note reveal delay-3">
+
+        Best experienced with sound on · Take your time
+
+      </p>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         02. QUEST HUB
+    ====================================================== -->
+
+    <section
+      id="hub"
+      class="screen hub-screen"
+    >
+
+      <div class="section-kicker">
+        YOUR BIRTHDAY QUEST
+      </div>
+
+
+      <h2 class="section-title">
+
+        A few little doors
+        <br>
+
+        <em>
+          to open.
+        </em>
+
+      </h2>
+
+
+      <p class="section-lead">
+
+        Every door holds something.
+        Explore them in any order.
+        The final surprise unlocks after
+        all six discoveries.
+
+      </p>
+
+
+      <div
+        id="questGrid"
+        class="quest-grid"
+      ></div>
+
+
+      <div class="hub-bottom">
+
+        <div class="progress-track">
+          <span id="progressBar"></span>
+        </div>
+
+
+        <p id="progressHint">
+          Your adventure is just beginning ✨
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         03. MEMORIES
+    ====================================================== -->
+
+    <section
+      id="memories"
+      class="screen content-screen"
+    >
+
+      <button
+        class="back-button"
+        data-back
+      >
+        ← All doors
+      </button>
+
+
+      <div class="section-kicker">
+        DOOR 01 · YOUR STORY
+      </div>
+
+
+      <h2 class="section-title">
+
+        Little moments,
+        <br>
+
+        <em>
+          big memories.
+        </em>
+
+      </h2>
+
+
+      <p class="section-lead">
+
+        Six chapters.
+        Six photographs.
+        One story that only belongs here.
+
+      </p>
+
+
+      <div
+        id="memoryGrid"
+        class="memory-grid"
+      ></div>
+
+
+      <button
+        class="secondary-button"
+        id="memoryDone"
+      >
+        I've explored these memories ✓
+      </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         04. LETTERS
+    ====================================================== -->
+
+    <section
+      id="letters"
+      class="screen content-screen"
+    >
+
+      <button
+        class="back-button"
+        data-back
+      >
+        ← All doors
+      </button>
+
+
+      <div class="section-kicker">
+        DOOR 02 · LITTLE LETTERS
+      </div>
+
+
+      <h2 class="section-title">
+
+        Open when
+        <br>
+
+        <em>
+          you need a little smile.
+        </em>
+
+      </h2>
+
+
+      <!-- Dedicated photo for this entire section -->
+
+      <img
+        id="lettersPhoto"
+        class="section-photo"
+        src="images/photo7.jpg"
+        alt="Letters section photograph"
+      >
+
+
+      <div
+        id="letterGrid"
+        class="letter-grid"
+      ></div>
+
+
+      <button
+        class="secondary-button"
+        id="lettersDone"
+      >
+        I've opened the letters ✓
+      </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         05. CHAOS
+    ====================================================== -->
+
+    <section
+      id="chaos"
+      class="screen content-screen"
+    >
+
+      <button
+        class="back-button"
+        data-back
+      >
+        ← All doors
+      </button>
+
+
+      <div class="section-kicker">
+        DOOR 03 · PROCEED WITH CAUTION
+      </div>
+
+
+      <h2 class="section-title">
+
+        The chaos
+        <br>
+
+        <em>
+          department.
+        </em>
+
+      </h2>
+
+
+      <p class="section-lead">
+
+        Not every memory needs to be emotional.
+        Some deserve to be completely ridiculous.
+
+      </p>
+
+
+      <img
+        id="chaosPhoto"
+        class="section-photo"
+        src="images/photo8.jpg"
+        alt="Chaos section photograph"
+      >
+
+
+      <div class="chaos-machine">
+
+        <div
+          class="machine-face"
+          id="chaosEmoji"
+        >
+          🤖
+        </div>
+
+
+        <p class="machine-label">
+          RANDOM FRIENDSHIP GENERATOR
+        </p>
+
+
+        <h3 id="chaosTitle">
+          Ready for nonsense?
+        </h3>
+
+
+        <p id="chaosText">
+
+          Press the button.
+          I accept no responsibility
+          for what comes out.
+
+        </p>
+
+
+        <button
+          id="chaosButton"
+          class="primary-button"
+        >
+          DO THE THING ⚡
+        </button>
+
+
+        <span
+          id="chaosCount"
+          class="micro-note"
+        >
+          CHAOS GENERATED: 0
+        </span>
+
+      </div>
+
+
+      <button
+        class="secondary-button"
+        id="chaosDone"
+      >
+        That was enough chaos ✓
+      </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         06. SONG
+    ====================================================== -->
+
+    <section
+      id="songs"
+      class="screen content-screen"
+    >
+
+      <button
+        class="back-button"
+        data-back
+      >
+        ← All doors
+      </button>
+
+
+      <div class="section-kicker">
+        DOOR 04 · SOUNDTRACK
+      </div>
+
+
+      <h2 class="section-title">
+
+        One song,
+        <br>
+
+        <em>
+          one little chapter.
+        </em>
+
+      </h2>
+
+
+      <p class="section-lead">
+
+        A song can hold a feeling
+        that words sometimes cannot.
+
+      </p>
+
+
+      <img
+        id="songPhoto"
+        class="section-photo"
+        src="images/photo9.jpg"
+        alt="Song section photograph"
+      >
+
+
+      <div class="song-card">
+
+        <div class="vinyl">
+          ♫
+        </div>
+
+
+        <div class="song-info">
+
+          <span class="song-overline">
+            A SONG FOR THIS CHAPTER
+          </span>
+
+
+          <h3 id="songName">
+            Your special song
+          </h3>
+
+
+          <p id="songReason">
+            Your song will appear here.
+          </p>
+
+        </div>
+
+
+        <button
+          id="songPlay"
+          class="play-button"
+          aria-label="Play song"
+        >
+          ▶
+        </button>
+
+      </div>
+
+
+      <audio
+        id="songAudio"
+        preload="none"
+      ></audio>
+
+
+      <p class="micro-note">
+
+        Put your MP3 inside the music folder.
+
+      </p>
+
+
+      <button
+        class="secondary-button"
+        id="songsDone"
+      >
+        Song discovered ✓
+      </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         07. FUTURE UNIVERSE
+    ====================================================== -->
+
+    <section
+      id="universe"
+      class="screen content-screen universe-screen"
+    >
+
+      <button
+        class="back-button"
+        data-back
+      >
+        ← All doors
+      </button>
+
+
+      <div class="section-kicker">
+        DOOR 05 · WHAT COMES NEXT
+      </div>
+
+
+      <h2 class="section-title">
+
+        A universe of
+        <br>
+
+        <em>
+          what's next.
+        </em>
+
+      </h2>
+
+
+      <p class="section-lead">
+
+        Not predictions.
+        Not promises.
+        Just little wishes for the future.
+
+      </p>
+
+
+      <img
+        id="universePhoto"
+        class="section-photo"
+        src="images/photo10.jpg"
+        alt="Future universe photograph"
+      >
+
+
+      <div
+        id="starField"
+        class="star-field"
+      >
+
+        <span class="universe-center">
+
+          OUR
+          <br>
+          UNIVERSE
+
+        </span>
+
+      </div>
+
+
+      <p
+        id="starMessage"
+        class="star-message"
+      >
+        Choose a glowing star above ✨
+      </p>
+
+
+      <button
+        class="secondary-button"
+        id="universeDone"
+      >
+        I'll meet you in the future ✓
+      </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         08. EASTER EGG
+    ====================================================== -->
+
+    <section
+      id="easter"
+      class="screen content-screen"
+    >
+
+      <button
+        class="back-button"
+        data-back
+      >
+        ← All doors
+      </button>
+
+
+      <div class="section-kicker">
+        BONUS DOOR · A SECRET
+      </div>
+
+
+      <h2 class="section-title">
+
+        Psst...
+        <br>
+
+        <em>
+          you found me.
+        </em>
+
+      </h2>
+
+
+      <p class="section-lead">
+
+        One tiny secret is hiding here.
+        Only someone who knows the birthday
+        should get this.
+
+      </p>
+
+
+      <img
+        id="easterPhoto"
+        class="section-photo"
+        src="images/photo11.jpg"
+        alt="Secret section photograph"
+      >
+
+
+      <div class="secret-box">
+
+        <div class="secret-icon">
+          🔐
+        </div>
+
+
+        <label for="secretInput">
+          THE SECRET WORD
+        </label>
+
+
+        <input
+          id="secretInput"
+          type="text"
+          placeholder="Type the secret word..."
+          autocomplete="off"
+        >
+
+
+        <button
+          id="secretSubmit"
+          class="primary-button"
+        >
+          Unlock the note
+        </button>
+
+
+        <p
+          id="secretResult"
+          aria-live="polite"
+        ></p>
+
+
+        <div
+          id="secretReveal"
+          class="secret-reveal hidden"
+        >
+
+          <div class="secret-reveal-icon">
+            💗
+          </div>
+
+          <h3>
+            One little thing...
+          </h3>
+
+          <p>
+            You are one of those people who make ordinary days
+            feel a little more beautiful just by being there.
+
+            Never forget how special you are, Shivuuu.
+            Keep smiling, keep being yourself, and never
+            stop being the wonderful person you are.
+
+            ❤️
+
+            — Siddu
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <p class="micro-note">
+
+        Hint: it's the name of the birthday girl 😉
+
+      </p>
+
+
+      <button
+        class="secondary-button"
+        id="easterDone"
+      >
+        Secret discovered ✓
+      </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         09. FINAL SURPRISE
+    ====================================================== -->
+
+    <section
+      id="final"
+      class="screen final-screen"
+    >
+
+      <div class="final-sparkle">
+        ✦ ✧ ✦
+      </div>
+
+
+      <div class="section-kicker">
+        QUEST COMPLETE
+      </div>
+
+
+      <h2 class="final-title">
+
+        You found
+        <br>
+
+        <em>
+          every little thing.
+        </em>
+
+      </h2>
+
+
+      <p class="final-copy">
+
+        And now there is one last place
+        waiting for you.
+
+      </p>
+
+
+      <button
+        id="finalReveal"
+        class="primary-button"
+      >
+        Open the final surprise ❤️
+      </button>
+
+
+      <div
+        id="finalLetter"
+        class="final-letter"
+      >
+
+        <div
+          class="final-photo"
+          id="finalPhoto"
+        >
+          ❤️
+        </div>
+
+
+        <p class="eyebrow">
+          HAPPY BIRTHDAY
+        </p>
+
+
+        <h2>
+          Dear
+          <span id="finalName">
+            you
+          </span>,
+        </h2>
+
+
+        <p id="finalNote"></p>
+
+
+        <p class="final-signoff">
+
+          Whatever happens next,
+          I hope this birthday leaves
+          you with one extra reason to smile. ✨
+
+        </p>
+
+
+        <p class="signature">
+
+          —
+
+          <span id="senderName">
+            Your friend
+          </span>
+
+        </p>
+
+      </div>
+
+
+      <button
+        id="addMemory"
+        class="secondary-button hidden"
+      >
+        ＋ Add a future memory
+      </button>
+
+
+      <button
+        class="text-button"
+        data-back
+      >
+        Back to the doors
+      </button>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- =====================================================
+       MODAL
+  ====================================================== -->
+
+  <div
+    id="modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+
+    <div class="modal-panel">
+
+      <button
+        id="modalClose"
+        class="modal-close"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+
+      <img
+        id="modalImage"
+        class="modal-image"
+        alt=""
+      >
+
+
+      <div class="modal-body">
+
+        <span class="section-kicker">
+          A MOMENT TO KEEP
+        </span>
+
+
+        <h2 id="modalTitle"></h2>
+
+
+        <p id="modalText"></p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       TOAST
+  ====================================================== -->
+
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+  ></div>
+
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
